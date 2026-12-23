@@ -2,7 +2,7 @@
 
 > **Study smarter. Understand deeper. Achieve more.**
 
-**Live Demo:** Coming soon — see [Deploying to Vercel](#deploying-to-vercel).
+**Live Demo:** [Open StudyMate AI](https://studymate-ai-taupe.vercel.app).
 
 StudyMate AI is a full-stack, AI-powered student productivity web application that helps college students transform raw study material into organized, understandable, and interactive learning resources using the **Google Gemini API**.
 
