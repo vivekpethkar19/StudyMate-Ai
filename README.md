@@ -1,112 +1,277 @@
-# StudyMate AI
+# 🎓 StudyMate AI
 
-> **Study smarter. Understand deeper. Achieve more.**
->
-> An AI-powered study workspace for turning course material into summaries, quizzes, polished answers, and clear explanations.
+### Study smarter. Understand deeper. Achieve more.
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20StudyMate%20AI-6d5dfc?style=for-the-badge)](https://studymate-ai-taupe.vercel.app)
-[![GitHub](https://img.shields.io/badge/GitHub-StudyMate--Ai-181717?style=for-the-badge&logo=github)](https://github.com/vivekpethkar19/StudyMate-Ai)
+An AI-powered study workspace that transforms course material into structured summaries, interactive quizzes, improved academic answers, and easy-to-understand concept explanations.
 
-StudyMate AI is a full-stack student productivity app built with React, Express, and the Google Gemini API. It turns notes and academic questions into structured, interactive learning resources. Gemini credentials stay on the server and are never exposed to the browser.
+<p align="center">
+  <a href="https://studymate-ai-taupe.vercel.app/"><strong>🚀 Live Demo</strong></a>
+  &nbsp; • &nbsp;
+  <a href="https://github.com/YOUR_USERNAME/YOUR_REPOSITORY"><strong>💻 GitHub Repository</strong></a>
+</p>
 
----
-
-## Contents
-
-- [Features](#core-features)
-- [Technology](#technology-stack)
-- [Architecture](#application-architecture)
-- [API](#api-routes)
-- [Security and validation](#validation-security--error-handling)
-- [Run locally](#getting-started)
-- [Deploy to Vercel](#deploying-to-vercel)
-- [Future improvements](#future-improvements)
-
-## Why StudyMate AI?
-
-Dense lecture notes, unstructured revision material, and difficult concepts can make studying feel like more organizing than learning. StudyMate AI brings four focused AI tools into one distraction-free workspace, with validated inputs, structured outputs, and clear error handling.
+<p align="center">
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white" alt="React 19" />
+  <img src="https://img.shields.io/badge/Node.js-Backend-339933?logo=nodedotjs&logoColor=white" alt="Node.js" />
+  <img src="https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white" alt="Express 5" />
+  <img src="https://img.shields.io/badge/Google-Gemini_API-4285F4?logo=google&logoColor=white" alt="Gemini API" />
+  <img src="https://img.shields.io/badge/Deployed-Vercel-000000?logo=vercel&logoColor=white" alt="Vercel" />
+</p>
 
 ---
 
-## Core Features
+## 📌 Table of Contents
 
-1. **AI Note Summarizer** (`/summarizer`)
-   - Converts long lecture notes or excerpts into a structured summary containing a title, overview, main concepts, numbered key points, key definitions, important keywords, and a revision takeaway.
-   - Includes character counter, example notes loader, clear button, clipboard export, and regenerate control.
-
-2. **AI Quiz Generator** (`/quiz`)
-   - Generates 5, 10, or 15 multiple-choice questions at Easy, Medium, or Hard difficulty strictly from supplied notes.
-   - Interactive single-question player with progress bar, question jump pills, Previous/Next controls, and zero answer leaks prior to submission.
-   - Reliable index-based scoring (`correctOptionIndex`) with percentage score, correct/incorrect counts, full explanation breakdown, and Retake Quiz support.
-
-3. **AI Answer Improver** (`/answer-improver`)
-   - Refines rough draft exam or homework answers into polished academic responses (Short, Medium, or Detailed) while preserving original meaning.
-   - Returns main improvements made, actionable suggestions, and explicitly flags potential factual inaccuracies in a dedicated warning callout.
-
-4. **AI Concept Explainer** (`/explainer`)
-   - Breaks down any academic topic (with optional subject area) at Beginner, Intermediate, or Advanced depth.
-   - Displays a simple definition, detailed explanation, step-by-step breakdown, real-world example, important terminology, common misconceptions vs. corrections, and five key takeaways.
-
-5. **Premium Dashboard & Settings** (`/`, `/settings`)
-   - Dark-mode-first SaaS interface with deep navy surfaces, selective purple/blue/teal/orange accents, responsive desktop sidebar, and collapsible mobile navigation drawer.
-   - Optional Light/Dark theme toggle saved in `localStorage`.
-   - Real session activity feed persisted locally in the browser (no fake pre-populated data).
-   - Live backend & Gemini configuration health check in Settings (without exposing any secrets).
+- [Overview](#-overview)
+- [Why StudyMate AI?](#-why-studymate-ai)
+- [Features](#-features)
+- [Screenshots](#-screenshots)
+- [Technology Stack](#-technology-stack)
+- [Application Architecture](#-application-architecture)
+- [How AI Integration Works](#-how-ai-integration-works)
+- [API Documentation](#-api-documentation)
+- [Security and Validation](#-security-and-validation)
+- [Getting Started](#-getting-started)
+- [Deployment on Vercel](#-deployment-on-vercel)
+- [Troubleshooting](#-troubleshooting)
+- [Future Improvements](#-future-improvements)
 
 ---
 
-## Technology Stack
+## 🌟 Overview
+
+**StudyMate AI** is a full-stack student productivity application built using React, Express, and the Google Gemini API.
+
+It provides four focused AI-powered tools in one workspace, helping students spend less time organizing study material and more time understanding it.
+
+Users can:
+
+- Convert lengthy notes into structured summaries.
+- Generate multiple-choice quizzes from their study material.
+- Improve academic answers while preserving their original meaning.
+- Understand difficult academic concepts through step-by-step explanations.
+
+The application uses a separate backend to communicate with Gemini, ensuring API credentials are never exposed to the frontend.
+
+**Live Application:** [https://studymate-ai-taupe.vercel.app/](https://studymate-ai-taupe.vercel.app/)
+
+---
+
+## 💡 Why StudyMate AI?
+
+Students often deal with lengthy lecture notes, unstructured revision material, and concepts that are difficult to understand.
+
+StudyMate AI addresses these challenges through a simple workflow:
+
+1. **Input:** Provide notes, an academic answer, or a topic.
+2. **Process:** The backend validates the request and sends a feature-specific prompt to Gemini.
+3. **Generate:** Gemini returns structured content in JSON format.
+4. **Validate:** The backend checks the generated response before sending it to the frontend.
+5. **Learn:** The student receives readable, organized, and actionable learning material.
+
+The goal is to make everyday studying more organized, interactive, and effective.
+
+---
+
+## ✨ Features
+
+### 1. AI Note Summarizer
+
+**Route:** `/summarizer`
+
+Transforms lengthy lecture notes and study material into structured revision content.
+
+**Key capabilities:**
+- Generates a title and overview.
+- Extracts main concepts and numbered key points.
+- Identifies important definitions and keywords.
+- Provides a revision takeaway.
+- Includes a character counter and example notes.
+- Supports copying generated content and regenerating summaries.
+
+### 2. AI Quiz Generator
+
+**Route:** `/quiz`
+
+Creates interactive multiple-choice quizzes using the student's supplied notes.
+
+**Key capabilities:**
+- Generates 5, 10, or 15 questions.
+- Supports Easy, Medium, and Hard difficulty levels.
+- Generates questions grounded in the supplied study material.
+- Provides a single-question interactive quiz experience.
+- Includes progress tracking, question navigation, and Previous/Next controls.
+- Prevents answer exposure before submission.
+- Calculates scores using `correctOptionIndex`.
+- Displays percentage scores, correct/incorrect counts, and explanations.
+- Supports quiz retakes.
+
+### 3. AI Answer Improver
+
+**Route:** `/answer-improver`
+
+Improves rough academic answers while preserving the original meaning.
+
+**Key capabilities:**
+- Supports Short, Medium, and Detailed response lengths.
+- Improves clarity, grammar, structure, and academic tone.
+- Displays the main improvements made.
+- Provides actionable suggestions.
+- Flags potential factual inaccuracies in a dedicated warning section.
+
+### 4. AI Concept Explainer
+
+**Route:** `/explainer`
+
+Makes difficult academic topics easier to understand.
+
+**Key capabilities:**
+- Supports Beginner, Intermediate, and Advanced explanation levels.
+- Accepts an optional subject area for better context.
+- Provides a simple definition and detailed explanation.
+- Includes a step-by-step breakdown.
+- Gives real-world examples.
+- Highlights important terminology.
+- Explains common misconceptions and their corrections.
+- Provides five key takeaways.
+
+### 5. Dashboard and Settings
+
+**Routes:** `/` and `/settings`
+
+A responsive workspace designed to make the four AI tools easy to access.
+
+**Key capabilities:**
+- Dark-mode-first dashboard with a modern SaaS interface.
+- Responsive desktop sidebar and collapsible mobile navigation.
+- Optional Light/Dark theme toggle.
+- Theme preferences saved in browser `localStorage`.
+- Recent activity feed persisted locally.
+- Live backend and Gemini configuration health check.
+- Toast notifications and reusable UI components.
+
+---
+
+## 🖼️ Screenshots
+
+Add screenshots of your actual deployed application in the `screenshots/` folder.
+
+| Dashboard | Note Summarizer |
+|---|---|
+| ![Dashboard](screenshots/dashboard.png) | ![Summarizer](screenshots/summarizer.png) |
+
+| Quiz Generator | Concept Explainer |
+|---|---|
+| ![Quiz Generator](screenshots/quiz-generator.png) | ![Concept Explainer](screenshots/concept-explainer.png) |
+
+You can add more screenshots for the Answer Improver and Settings pages.
+
+---
+
+## 🛠️ Technology Stack
 
 | Layer | Technologies |
-| --- | --- |
-| **Frontend** | React 19, Vite, Tailwind CSS v4, React Router v7, Lucide React, Fetch API |
-| **Backend** | Node.js, Express 5, `@google/genai` SDK, Zod, Helmet, CORS, `express-rate-limit`, `dotenv` |
-| **AI Model** | Google Gemini API (configurable via `GEMINI_MODEL`) with structured JSON output schemas |
+|---|---|
+| Frontend | React 19, Vite, Tailwind CSS v4 |
+| Routing | React Router v7 |
+| UI Icons | Lucide React |
+| Backend | Node.js, Express 5 |
+| AI Integration | Google Gemini API, `@google/genai` |
+| Validation | Zod |
+| Security | Helmet, CORS, express-rate-limit |
+| Environment Management | dotenv |
+| API Communication | Fetch API |
+| Deployment | Vercel |
 
 ---
 
-## Application Architecture
+## 🏗️ Application Architecture
+
+StudyMate AI follows a frontend-backend architecture.
 
 ```text
-Studymate-ai/
+                 STUDENT
+                    |
+                    v
+          REACT FRONTEND (VITE)
+                    |
+                    v
+             API REQUEST
+                    |
+                    v
+          EXPRESS BACKEND
+                    |
+          +---------+---------+
+          |                   |
+          v                   v
+    ZOD VALIDATION       AI PROMPTS
+                              |
+                              v
+                       GEMINI SERVICE
+                              |
+                              v
+                       GOOGLE GEMINI
+                              |
+                              v
+                     STRUCTURED JSON
+                              |
+                              v
+                    OUTPUT VALIDATION
+                              |
+                              v
+                     REACT FRONTEND
+                              |
+                              v
+                     STUDENT RESULTS
+```
+
+### Project Structure
+
+```text
+studymate-ai/
+│
+├── api/
+│   └── index.js
+│
 ├── backend/
 │   ├── src/
 │   │   ├── config/
-│   │   │   └── env.js              # Environment loader & validation limits
+│   │   │   └── env.js
 │   │   ├── controllers/
-│   │   │   └── aiController.js     # Request handlers & response envelopes
+│   │   │   └── aiController.js
 │   │   ├── middleware/
-│   │   │   ├── errorHandler.js     # Centralized safe error mapping
-│   │   │   ├── rateLimiter.js      # API & general rate limiting
-│   │   │   └── validateRequest.js  # Zod request validation middleware
+│   │   │   ├── errorHandler.js
+│   │   │   ├── rateLimiter.js
+│   │   │   └── validateRequest.js
 │   │   ├── prompts/
 │   │   │   ├── explainPrompt.js
 │   │   │   ├── improveAnswerPrompt.js
 │   │   │   ├── quizPrompt.js
 │   │   │   └── summarizePrompt.js
 │   │   ├── routes/
-│   │   │   └── aiRoutes.js         # /api/ai/* routes
+│   │   │   └── aiRoutes.js
 │   │   ├── schemas/
-│   │   │   └── aiSchemas.js        # Zod input & AI output schemas
+│   │   │   └── aiSchemas.js
 │   │   ├── services/
-│   │   │   └── geminiService.js    # @google/genai client & error mapping
-│   │   └── server.js               # Express entry point & /api/health
+│   │   │   └── geminiService.js
+│   │   └── server.js
 │   ├── .env.example
 │   └── package.json
+│
 ├── frontend/
 │   ├── public/
 │   │   └── favicon.svg
 │   ├── src/
 │   │   ├── components/
-│   │   │   ├── dashboard/          # HeroBanner, FeatureCard, RecentActivity
-│   │   │   ├── features/           # OutputCard, SegmentedControl, ErrorBanner
-│   │   │   ├── layout/             # Sidebar, Header
-│   │   │   └── ui/                 # Button, Card, Badge, EmptyState, Skeleton, Toasts
+│   │   │   ├── dashboard/
+│   │   │   ├── features/
+│   │   │   ├── layout/
+│   │   │   └── ui/
 │   │   ├── context/
-│   │   │   └── StudyContext.jsx    # Theme, settings, local history & toasts
+│   │   │   └── StudyContext.jsx
 │   │   ├── data/
-│   │   │   ├── examples.js         # Sample study inputs & shared limits
-│   │   │   └── features.js         # Feature card metadata
+│   │   │   ├── examples.js
+│   │   │   └── features.js
 │   │   ├── hooks/
 │   │   │   └── useClipboard.js
 │   │   ├── layouts/
@@ -120,43 +285,89 @@ Studymate-ai/
 │   │   │   ├── SettingsPage.jsx
 │   │   │   └── NotFoundPage.jsx
 │   │   ├── services/
-│   │   │   └── api.js              # Typed Fetch wrapper & ApiError
+│   │   │   └── api.js
 │   │   ├── styles/
-│   │   │   └── index.css           # Design tokens, dark/light themes, utilities
+│   │   │   └── index.css
 │   │   ├── App.jsx
 │   │   └── main.jsx
 │   ├── .env.example
 │   ├── index.html
 │   ├── package.json
 │   └── vite.config.js
+│
 ├── .gitignore
+├── vercel.json
+├── package.json
 └── README.md
 ```
 
 ---
 
-## API Routes
+## 🤖 How AI Integration Works
 
-| Method | Endpoint | Purpose |
-| --- | --- | --- |
-| `GET` | `/api/health` | Reports server health and whether `GEMINI_API_KEY` is configured |
-| `POST` | `/api/ai/summarize` | Generates structured note summary |
-| `POST` | `/api/ai/quiz` | Generates 5/10/15 structured MCQs |
-| `POST` | `/api/ai/improve-answer` | Improves academic answer with feedback & factual check |
-| `POST` | `/api/ai/explain` | Generates multi-section concept explanation |
+StudyMate AI uses the official Google GenAI JavaScript SDK through the backend.
 
-### Response Envelope
+### Prompt Engineering
 
-Success:
+Each AI feature has its own dedicated prompt file inside:
+
+```text
+backend/src/prompts/
+```
+
+This keeps prompt instructions organized and makes individual AI features easier to maintain and improve.
+
+The prompts are designed to:
+
+- Define the AI's role and task clearly.
+- Specify the expected response structure.
+- Keep generated content relevant to the supplied input.
+- Avoid unsupported facts and invented information.
+- Return consistent, structured results.
+- Flag potential inaccuracies where appropriate.
+
+### Structured JSON Generation
+
+The Gemini service requests JSON output using:
+
+```javascript
+responseMimeType: "application/json"
+```
+
+A response schema is also provided to guide the expected output format.
+
+After generation, the backend parses and validates the result using Zod output schemas before returning it to the frontend.
+
+This improves consistency and makes the generated content easier for the UI to display.
+
+---
+
+## 🔌 API Documentation
+
+The backend exposes the following endpoints:
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/health` | Checks backend health and Gemini configuration |
+| POST | `/api/ai/summarize` | Generates structured notes summaries |
+| POST | `/api/ai/quiz` | Generates multiple-choice quizzes |
+| POST | `/api/ai/improve-answer` | Improves academic answers |
+| POST | `/api/ai/explain` | Generates structured concept explanations |
+
+### Standard Success Response
+
 ```json
 {
   "success": true,
-  "data": { ... },
+  "data": {
+    "...": "Generated result"
+  },
   "message": "Summary generated successfully"
 }
 ```
 
-Failure:
+### Standard Error Response
+
 ```json
 {
   "success": false,
@@ -167,52 +378,90 @@ Failure:
 }
 ```
 
----
-
-## Gemini API Integration & Prompt Engineering
-
-- Uses the official **`@google/genai`** JavaScript SDK inside `backend/src/services/geminiService.js`.
-- API keys are loaded strictly from `process.env.GEMINI_API_KEY` on the server and **never** exposed to the browser.
-- Every AI endpoint sets `responseMimeType: 'application/json'` together with a strict **`responseSchema`**, then double-validates the parsed JSON with **Zod** output schemas before returning data to the client.
-- Feature-specific system instructions are stored separately under `backend/src/prompts/` to keep prompt iteration clean and grounded against hallucinations.
-- Each prompt explicitly instructs Gemini to remain factually accurate, avoid inventing unsupported facts, and flag misconceptions (especially in Answer Improver and Concept Explainer).
+The response envelope provides a consistent structure for handling successful requests and errors across the application.
 
 ---
 
-## Validation, Security & Error Handling
+## 🔐 Security and Validation
 
-- **Dual Validation**: Client-side checks mirror server-side Zod schemas (empty/whitespace rejection, min/max lengths, strict enums for quiz count `5|10|15`, difficulty, length, and level).
-- **Security**: `helmet` headers, explicit CORS allowlist, `100kb` JSON body limit, `express-rate-limit` (20 AI requests/min per IP), environment-only secrets, and `.env` ignored in Git.
-- **Error Mapping**: Cleanly distinguishes `AI_NOT_CONFIGURED`, `AI_AUTH_FAILED`, `AI_RATE_LIMITED`, `AI_MODEL_NOT_FOUND`, `AI_NETWORK_ERROR`, `AI_EMPTY_RESPONSE`, `AI_INVALID_RESPONSE`, `INVALID_JSON`, and `VALIDATION_ERROR` without leaking stack traces or keys.
+Security and reliable input handling are important parts of StudyMate AI.
+
+### Input Validation
+
+- Client-side validation for immediate user feedback.
+- Server-side validation using Zod.
+- Empty and whitespace-only input rejection.
+- Minimum and maximum input length checks.
+- Strict validation of quiz counts, difficulty levels, and response options.
+
+### Backend Security
+
+- Helmet security headers.
+- Explicit CORS allowlist.
+- JSON request body limit of 100 KB.
+- Rate limiting of 20 AI requests per minute per IP.
+- Environment-based API credentials.
+- `.env` files excluded from Git.
+
+### Error Handling
+
+The backend maps common failures into readable error responses, including:
+
+- `AI_NOT_CONFIGURED`
+- `AI_AUTH_FAILED`
+- `AI_RATE_LIMITED`
+- `AI_MODEL_NOT_FOUND`
+- `AI_NETWORK_ERROR`
+- `AI_EMPTY_RESPONSE`
+- `AI_INVALID_RESPONSE`
+- `INVALID_JSON`
+- `VALIDATION_ERROR`
+
+The centralized error handler avoids exposing internal stack traces or sensitive API credentials to users.
 
 ---
 
-## Getting Started
+## 🚀 Getting Started
+
+Follow these steps to run StudyMate AI locally.
 
 ### Prerequisites
 
-- Node.js 18 or newer (the project has been tested with Node.js 24)
-- npm
-- A Google Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey)
+Make sure you have:
 
-### 1. Install dependencies
+- Node.js 18 or newer.
+- npm.
+- A Google Gemini API key from [Google AI Studio](https://aistudio.google.com/).
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
+
+cd studymate-ai
+```
+
+### 2. Install Dependencies
 
 From the repository root:
 
-```sh
+```bash
 npm install --prefix backend
+
 npm install --prefix frontend
 ```
 
-### 2. Configure the backend
+### 3. Configure Environment Variables
 
-Create `backend/.env` from `backend/.env.example` (PowerShell):
+Create the backend environment file.
+
+**PowerShell:**
 
 ```powershell
 Copy-Item backend/.env.example backend/.env
 ```
 
-Then edit `backend/.env` and set your own key:
+Open `backend/.env` and configure:
 
 ```env
 GEMINI_API_KEY=your_google_ai_studio_key
@@ -221,65 +470,169 @@ PORT=5000
 CLIENT_ORIGIN=http://localhost:5173
 ```
 
-Never commit `.env` files or real API keys. For local development, the frontend uses Vite's `/api` proxy to reach the backend.
+Never commit your actual `.env` file or expose your Gemini API key in frontend variables such as `VITE_*`.
 
-### 3. Start the app
+For local development, the Vite proxy forwards frontend API requests to the backend.
 
-Run each command from the repository root in a separate terminal:
+### 4. Start the Backend and Frontend
 
-```sh
+Open two separate terminals from the repository root.
+
+**Terminal 1 — Backend**
+
+```bash
 npm run dev:backend
 ```
 
-```sh
+**Terminal 2 — Frontend**
+
+```bash
 npm run dev:frontend
 ```
 
-Open the frontend at [http://localhost:5173](http://localhost:5173). The backend runs at [http://localhost:5000](http://localhost:5000).
+Open the application:
 
-Check backend and Gemini configuration at [http://localhost:5000/api/health](http://localhost:5000/api/health).
+```text
+http://localhost:5173
+```
 
-### 4. Create a production build
+Backend address:
 
-```sh
+```text
+http://localhost:5000
+```
+
+Check backend health:
+
+```text
+http://localhost:5000/api/health
+```
+
+### 5. Build for Production
+
+Run:
+
+```bash
 npm run build
 ```
 
-The build is written to `frontend/dist`.
+The production frontend build is generated inside:
+
+```text
+frontend/dist
+```
 
 ---
 
-## Deploying to Vercel
+## ☁️ Deployment on Vercel
 
-This repository is configured for full-stack deployment on **Vercel** through `vercel.json` and `api/index.js`:
+StudyMate AI is configured for full-stack deployment on Vercel using `vercel.json` and `api/index.js`.
 
-- The frontend is built into `frontend/dist` and served as a static site with SPA routing.
-- `/api/*` requests are routed to the Express serverless function (`api/index.js` → `backend/src/app.js`).
+### Deployment Configuration
 
-Steps:
-1. Push the repository to GitHub and import it from [Vercel](https://vercel.com/new).
-2. Set the **Root Directory** to `./` and the **Framework Preset** to **Other**. This repository contains both a frontend and backend; selecting the root preset lets Vercel use the existing root `vercel.json`.
-3. Add `GEMINI_API_KEY` and `GEMINI_MODEL` (`gemini-3.5-flash-lite`) as Vercel environment variables. Enable them for Production (and Preview if needed). Never put the key in frontend variables such as `VITE_*`.
-4. Deploy. The configured build command is `npm run build`, with output in `frontend/dist`.
-5. Verify the deployment at `/api/health`. It should report `"aiConfigured": true` once the key is available to the deployed function.
+- The frontend is built into `frontend/dist`.
+- Static frontend files are served through Vercel.
+- `/api/*` requests are routed to the Express serverless function.
+- `api/index.js` connects to `backend/src/app.js`.
 
-When you add or change an environment variable, redeploy so the new value is available to the serverless function.
+### Deployment Steps
 
-The current production deployment is [studymate-ai-taupe.vercel.app](https://studymate-ai-taupe.vercel.app).
+1. Push the project repository to GitHub.
+2. Import the repository into [Vercel](https://vercel.com/).
+3. Set the Root Directory to `./`.
+4. Select **Other** as the Framework Preset.
+5. Add the required environment variables:
 
-## Troubleshooting
+```env
+GEMINI_API_KEY=your_google_ai_studio_key
+GEMINI_MODEL=gemini-3.5-flash-lite
+```
 
-- **`aiConfigured: false`** at `/api/health`: check that `GEMINI_API_KEY` has a non-empty value in Vercel's Production environment, then redeploy.
-- **`AI_AUTH_FAILED`** from an AI endpoint: verify the key in Google AI Studio and replace it in Vercel if it was revoked or copied incorrectly.
-- **`AI_MODEL_NOT_FOUND`**: check that `GEMINI_MODEL` names a model available to your API key.
-- **Vercel import detects multiple applications**: keep the repository root as the project root and select the **Other** preset so the root `vercel.json` is used.
+6. Enable the variables for Production and Preview if required.
+7. Deploy the project.
+
+The configured build command is:
+
+```bash
+npm run build
+```
+
+The output directory is:
+
+```text
+frontend/dist
+```
+
+### Verify Deployment
+
+After deployment, visit:
+
+[https://studymate-ai-taupe.vercel.app/api/health](https://studymate-ai-taupe.vercel.app/api/health)
+
+The health endpoint should report:
+
+```json
+{
+  "aiConfigured": true
+}
+```
+
+The exact response may contain additional fields.
+
+**Important:** If you add or change an environment variable in Vercel, redeploy the application so the updated configuration becomes available to the serverless function.
 
 ---
 
-## Future Improvements
+## 🧰 Troubleshooting
 
-- PDF / DOCX / TXT file upload support for notes extraction
-- Export summaries and quizzes to Markdown or printable PDF
-- Full saved-output reopening directly from Recent Activity
-- Spaced-repetition flashcard generator
-- Optional user authentication with database-backed study history
+| Issue | Possible Solution |
+|---|---|
+| `aiConfigured: false` | Check that `GEMINI_API_KEY` is configured in Vercel Production and redeploy. |
+| `AI_AUTH_FAILED` | Verify your Gemini API key and replace it if it has been revoked or copied incorrectly. |
+| `AI_MODEL_NOT_FOUND` | Check that the configured model is available to your API key. |
+| API requests fail | Check the backend deployment, API routes, and Vercel function logs. |
+| Vercel detects multiple applications | Use the repository root as the project directory and select the Other preset. |
+
+---
+
+## 🔮 Future Improvements
+
+Some features planned for future versions include:
+
+- PDF, DOCX, and TXT file uploads for study material extraction.
+- Export summaries and quizzes to Markdown or printable PDF.
+- Reopen saved outputs directly from Recent Activity.
+- Spaced-repetition flashcard generation.
+- Optional user authentication.
+- Database-backed study history and saved resources.
+
+---
+
+## 🎯 Project Highlights
+
+StudyMate AI demonstrates practical full-stack application development and integration of generative AI into a real-world student use case.
+
+Key learning areas include:
+
+- Building a responsive React application.
+- Developing REST APIs using Express.
+- Integrating the Google Gemini API.
+- Designing feature-specific prompts.
+- Generating and validating structured AI responses.
+- Implementing input validation and error handling.
+- Protecting API credentials using environment variables.
+- Deploying a full-stack application on Vercel.
+
+---
+
+## 👨‍💻 Author
+
+**Developed as an AI Engineer internship project.**
+
+StudyMate AI explores how generative AI can make learning more accessible, organized, and interactive.
+
+### ⭐ Support
+
+If you find this project interesting, consider giving the repository a ⭐ on GitHub!
+
+**StudyMate AI — Study smarter. Understand deeper. Achieve more.**
