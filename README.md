@@ -1,16 +1,30 @@
 # StudyMate AI
 
 > **Study smarter. Understand deeper. Achieve more.**
+>
+> An AI-powered study workspace for turning course material into summaries, quizzes, polished answers, and clear explanations.
 
-**Live Demo:** [Open StudyMate AI](https://studymate-ai-taupe.vercel.app).
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20StudyMate%20AI-6d5dfc?style=for-the-badge)](https://studymate-ai-taupe.vercel.app)
+[![GitHub](https://img.shields.io/badge/GitHub-StudyMate--Ai-181717?style=for-the-badge&logo=github)](https://github.com/vivekpethkar19/StudyMate-Ai)
 
-StudyMate AI is a full-stack, AI-powered student productivity web application that helps college students transform raw study material into organized, understandable, and interactive learning resources using the **Google Gemini API**.
+StudyMate AI is a full-stack student productivity app built with React, Express, and the Google Gemini API. It turns notes and academic questions into structured, interactive learning resources. Gemini credentials stay on the server and are never exposed to the browser.
 
 ---
 
-## Project Overview & Problem Statement
+## Contents
 
-College students regularly deal with dense lecture notes, unstructured revision material, and complex academic concepts—often spending more time reformatting notes than actually learning. StudyMate AI solves this by offering a focused, distraction-free study workspace with four purpose-built AI tools backed by structured prompt engineering, input validation, and clean error handling.
+- [Features](#core-features)
+- [Technology](#technology-stack)
+- [Architecture](#application-architecture)
+- [API](#api-routes)
+- [Security and validation](#validation-security--error-handling)
+- [Run locally](#getting-started)
+- [Deploy to Vercel](#deploying-to-vercel)
+- [Future improvements](#future-improvements)
+
+## Why StudyMate AI?
+
+Dense lecture notes, unstructured revision material, and difficult concepts can make studying feel like more organizing than learning. StudyMate AI brings four focused AI tools into one distraction-free workspace, with validated inputs, structured outputs, and clear error handling.
 
 ---
 
@@ -176,91 +190,89 @@ Failure:
 ## Getting Started
 
 ### Prerequisites
-- Node.js 18+ (tested with Node v24)
+
+- Node.js 18 or newer (the project has been tested with Node.js 24)
+- npm
 - A Google Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey)
 
-### 1. Configure Environment Variables
+### 1. Install dependencies
 
-Create `backend/.env` from the example template:
+From the repository root:
 
-```bash
-cp backend/.env.example backend/.env
+```sh
+npm install --prefix backend
+npm install --prefix frontend
 ```
 
-Edit `backend/.env`:
+### 2. Configure the backend
+
+Create `backend/.env` from `backend/.env.example` (PowerShell):
+
+```powershell
+Copy-Item backend/.env.example backend/.env
+```
+
+Then edit `backend/.env` and set your own key:
 
 ```env
-GEMINI_API_KEY=your_actual_gemini_api_key
+GEMINI_API_KEY=your_google_ai_studio_key
 GEMINI_MODEL=gemini-3.5-flash-lite
 PORT=5000
 CLIENT_ORIGIN=http://localhost:5173
 ```
 
-### 2. Install Dependencies
+Never commit `.env` files or real API keys. For local development, the frontend uses Vite's `/api` proxy to reach the backend.
 
-```bash
-cd backend
-npm install
+### 3. Start the app
 
-cd ../frontend
-npm install
+Run each command from the repository root in a separate terminal:
+
+```sh
+npm run dev:backend
 ```
 
-### 3. Run the Backend Server
-
-```bash
-cd backend
-npm run dev
+```sh
+npm run dev:frontend
 ```
 
-Backend runs at `http://localhost:5000`. Check health at `http://localhost:5000/api/health`.
+Open the frontend at [http://localhost:5173](http://localhost:5173). The backend runs at [http://localhost:5000](http://localhost:5000).
 
-### 4. Run the Frontend Dev Server
+Check backend and Gemini configuration at [http://localhost:5000/api/health](http://localhost:5000/api/health).
 
-In a second terminal:
+### 4. Create a production build
 
-```bash
-cd frontend
-npm run dev
-```
-
-Frontend runs at `http://localhost:5173` and proxies `/api` requests to `http://localhost:5000`.
-
-### 5. Production Build
-
-```bash
-cd frontend
+```sh
 npm run build
 ```
+
+The build is written to `frontend/dist`.
 
 ---
 
 ## Deploying to Vercel
 
-This repository is pre-configured for full-stack deployment on **Vercel** (`vercel.json` + `api/index.js`):
-- `frontend/dist` is built and served via Vercel's static CDN with SPA fallback routing.
-- `/api/*` requests are routed to the Express backend serverless function (`api/index.js` → `backend/src/app.js`) with a 30s timeout.
+This repository is configured for full-stack deployment on **Vercel** through `vercel.json` and `api/index.js`:
+
+- The frontend is built into `frontend/dist` and served as a static site with SPA routing.
+- `/api/*` requests are routed to the Express serverless function (`api/index.js` → `backend/src/app.js`).
 
 Steps:
-1. Push this repository to GitHub (make sure `backend/.env` is **never** committed—it is listed in `.gitignore`).
-2. Sign in to [Vercel](https://vercel.com) and click **Add New → Project**.
-3. Import your GitHub repository (leave Root Directory as `./`).
-4. Add these **Environment Variables** in Vercel Project Settings:
-   - `GEMINI_API_KEY` = your Google Gemini API key
-   - `GEMINI_MODEL` = `gemini-3.5-flash-lite`
-5. Click **Deploy**.
+1. Push the repository to GitHub and import it from [Vercel](https://vercel.com/new).
+2. Set the **Root Directory** to `./` and the **Framework Preset** to **Other**. This repository contains both a frontend and backend; selecting the root preset lets Vercel use the existing root `vercel.json`.
+3. Add `GEMINI_API_KEY` and `GEMINI_MODEL` (`gemini-3.5-flash-lite`) as Vercel environment variables. Enable them for Production (and Preview if needed). Never put the key in frontend variables such as `VITE_*`.
+4. Deploy. The configured build command is `npm run build`, with output in `frontend/dist`.
+5. Verify the deployment at `/api/health`. It should report `"aiConfigured": true` once the key is available to the deployed function.
 
----
+When you add or change an environment variable, redeploy so the new value is available to the serverless function.
 
-## Screenshots
+The current production deployment is [studymate-ai-taupe.vercel.app](https://studymate-ai-taupe.vercel.app).
 
-> Add screenshots of your running instance here after configuring your Gemini API key:
-- Overview Dashboard (Dark & Light Mode)
-- AI Note Summarizer output
-- AI Quiz Generator player & score breakdown
-- AI Answer Improver with factual check note
-- AI Concept Explainer step-by-step view
-- Mobile navigation drawer
+## Troubleshooting
+
+- **`aiConfigured: false`** at `/api/health`: check that `GEMINI_API_KEY` has a non-empty value in Vercel's Production environment, then redeploy.
+- **`AI_AUTH_FAILED`** from an AI endpoint: verify the key in Google AI Studio and replace it in Vercel if it was revoked or copied incorrectly.
+- **`AI_MODEL_NOT_FOUND`**: check that `GEMINI_MODEL` names a model available to your API key.
+- **Vercel import detects multiple applications**: keep the repository root as the project root and select the **Other** preset so the root `vercel.json` is used.
 
 ---
 
