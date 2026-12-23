@@ -1,0 +1,58 @@
+import { FileText, Brain, PenLine, Lightbulb } from 'lucide-react';
+
+export const FEATURES = [
+  {
+    id: 'summarizer',
+    title: 'Note Summarizer',
+    subtitle: 'Make long notes feel short.',
+    description: 'Turn messy lecture notes into crisp, revision-ready summaries.',
+    path: '/summarizer',
+    icon: FileText,
+    accent: 'purple',
+    color: '#7950F2',
+    badgeClass: 'bg-[#7950F2]/15 text-[#b197fc] border-[#7950F2]/25',
+    iconBgClass: 'bg-[#7950F2]/15 text-[#9f7aea]',
+    glowStyle: 'radial-gradient(circle at 100% 0%, rgba(121, 80, 242, 0.18), transparent 60%)',
+  },
+  {
+    id: 'quiz',
+    title: 'Quiz Generator',
+    subtitle: 'Test what you know.',
+    description: 'Build interactive MCQs directly from your own study notes.',
+    path: '/quiz',
+    icon: Brain,
+    accent: 'blue',
+    color: '#3185FF',
+    badgeClass: 'bg-[#3185FF]/15 text-[#74c0fc] border-[#3185FF]/25',
+    iconBgClass: 'bg-[#3185FF]/15 text-[#60a5fa]',
+    glowStyle: 'radial-gradient(circle at 100% 0%, rgba(49, 133, 255, 0.18), transparent 60%)',
+  },
+  {
+    id: 'improver',
+    title: 'Answer Improver',
+    subtitle: 'Write with confidence.',
+    description: 'Refine rough drafts into structured, clear academic answers.',
+    path: '/answer-improver',
+    icon: PenLine,
+    accent: 'teal',
+    color: '#17B89B',
+    badgeClass: 'bg-[#17B89B]/15 text-[#63e6be] border-[#17B89B]/25',
+    iconBgClass: 'bg-[#17B89B]/15 text-[#2dd4bf]',
+    glowStyle: 'radial-gradient(circle at 100% 0%, rgba(23, 184, 155, 0.18), transparent 60%)',
+  },
+  {
+    id: 'explainer',
+    title: 'Concept Explainer',
+    subtitle: 'Make hard topics simple.',
+    description: 'Break down tough concepts with analogies and step-by-step guides.',
+    path: '/explainer',
+    icon: Lightbulb,
+    accent: 'orange',
+    color: '#F59E0B',
+    badgeClass: 'bg-[#F59E0B]/15 text-[#fcd34d] border-[#F59E0B]/25',
+    iconBgClass: 'bg-[#F59E0B]/15 text-[#fbbf24]',
+    glowStyle: 'radial-gradient(circle at 100% 0%, rgba(245, 158, 11, 0.18), transparent 60%)',
+  },
+];
+
+export const FEATURE_BY_ID = Object.fromEntries(FEATURES.map((f) => [f.id, f]));

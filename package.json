@@ -1,0 +1,22 @@
+{
+  "name": "studymate-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "StudyMate AI — Full-stack AI student productivity platform (React + Vite + Express + Gemini API)",
+  "scripts": {
+    "build": "npm --prefix frontend install --include=dev && npm --prefix frontend run build",
+    "start": "npm --prefix backend start",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0",
+    "zod": "^3.24.2"
+  }
+}

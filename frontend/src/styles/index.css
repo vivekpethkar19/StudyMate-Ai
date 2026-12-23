@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+:root {
+  --bg-main: #080b1c;
+  --bg-secondary: #10152a;
+  --bg-card: #151a35;
+  --bg-card-elevated: #1b2244;
+  --bg-input: #0d1226;
+  --accent-purple: #7950f2;
+  --accent-blue: #3185ff;
+  --accent-teal: #17b89b;
+  --accent-orange: #f59e0b;
+  --text-primary: #f8fafc;
+  --text-secondary: #a7b0c5;
+  --text-muted: #727d99;
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.45);
+  --shadow-glow: 0 0 0 1px rgba(121, 80, 242, 0.25), 0 16px 40px -16px rgba(121, 80, 242, 0.35);
+  --surface-glass: rgba(16, 21, 42, 0.78);
+  color-scheme: dark;
+}
+
+html.light {
+  --bg-main: #f4f6fb;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-elevated: #f1f4fa;
+  --bg-input: #f8f9fd;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --shadow-card: 0 10px 28px -14px rgba(15, 23, 42, 0.14);
+  --shadow-glow: 0 0 0 1px rgba(121, 80, 242, 0.2), 0 14px 32px -16px rgba(49, 133, 255, 0.25);
+  --surface-glass: rgba(255, 255, 255, 0.86);
+  color-scheme: light;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    outline-color: var(--accent-purple);
+  }
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(167, 176, 197, 0.22);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(167, 176, 197, 0.36);
+}
+
+/* Reusable semantic utility classes */
+.bg-app-main {
+  background-color: var(--bg-main);
+}
+
+.bg-app-secondary {
+  background-color: var(--bg-secondary);
+}
+
+.bg-app-card {
+  background-color: var(--bg-card);
+}
+
+.bg-app-elevated {
+  background-color: var(--bg-card-elevated);
+}
+
+.bg-app-input {
+  background-color: var(--bg-input);
+}
+
+.bg-app-glass {
+  background-color: var(--surface-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.text-app-primary {
+  color: var(--text-primary);
+}
+
+.text-app-secondary {
+  color: var(--text-secondary);
+}
+
+.text-app-muted {
+  color: var(--text-muted);
+}
+
+.border-app {
+  border-color: var(--border-subtle);
+}
+
+.border-app-strong {
+  border-color: var(--border-strong);
+}
+
+.shadow-app-card {
+  box-shadow: var(--shadow-card);
+}
+
+.gradient-brand {
+  background-image: linear-gradient(135deg, #7950f2 0%, #3185ff 100%);
+}
+
+.gradient-brand-text {
+  background-image: linear-gradient(135deg, #b197fc 0%, #74c0fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05) 25%,
+    rgba(255, 255, 255, 0.12) 50%,
+    rgba(255, 255, 255, 0.05) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+html.light .skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(15, 23, 42, 0.05) 25%,
+    rgba(15, 23, 42, 0.11) 50%,
+    rgba(15, 23, 42, 0.05) 75%
+  );
+  background-size: 200% 100%;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+html.light [class*="text-[#c4b5fd]"],
+html.light [class*="text-[#b197fc]"] {
+  color: #5f3dc4;
+}
+
+html.light [class*="text-[#93c5fd]"],
+html.light [class*="text-[#74c0fc]"] {
+  color: #1d4ed8;
+}
+
+html.light [class*="text-[#5eead4]"],
+html.light [class*="text-[#2dd4bf]"] {
+  color: #0f766e;
+}
+
+html.light [class*="text-[#fcd34d]"],
+html.light [class*="text-[#fbbf24]"] {
+  color: #b45309;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .skeleton {
+    animation: none;
+  }
+}
